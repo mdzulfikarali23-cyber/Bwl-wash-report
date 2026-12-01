@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#087f8c">
+<title>BWL Wash Report</title>
+<style>
+:root{--aqua:#087f8c;--deep:#07545d;--pale:#e5fbfa;--bg:#f2fbfb;--ink:#15343a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:system-ui,"Noto Sans Bengali",sans-serif;color:var(--ink)}
+header{background:linear-gradient(135deg,#087f8c,#12b8b0);color:white;padding:22px 16px 18px}
+header h1{margin:0;font-size:23px}header p{margin:5px 0 0;opacity:.9;font-size:13px}
+main{max-width:900px;margin:auto;padding:14px}.tabs{display:flex;gap:8px;overflow:auto;margin-bottom:14px}
+button,.tab{border:0;border-radius:11px;padding:11px 14px;font-weight:650;background:var(--pale);color:var(--deep);cursor:pointer}
+.tab.active,button.primary{background:var(--aqua);color:white}
+.panel{background:white;border-radius:16px;padding:16px;margin-bottom:14px;box-shadow:0 3px 14px #07545d12}
+h2{font-size:18px;margin:0 0 13px;color:var(--deep)}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+label{display:block;font-size:13px;font-weight:650;margin-bottom:5px}input,select{width:100%;padding:11px;border:1px solid #c7e2e3;border-radius:10px;font:inherit;background:#fff;color:var(--ink)}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}.hint{font-size:12px;color:#527176;margin-top:8px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.stat{background:var(--pale);padding:12px;border-radius:12px;text-align:center}.stat b{display:block;font-size:22px;color:var(--deep)}.stat span{font-size:12px}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:9px 7px;border-bottom:1px solid #e4eeee}th{color:var(--deep);background:#f1fbfa}
+.tablewrap{overflow:auto}.danger{background:#fff0f0;color:#a52c2c}.small{font-size:12px;padding:7px 9px}
+.hidden{display:none}.badge{display:inline-block;padding:3px 8px;border-radius:20px;background:#e8f8f7;color:#08656d;font-size:12px}
+@media(max-width:520px){.grid{grid-template-columns:1fr 1fr}.stats{grid-template-columns:repeat(3,1fr)}main{padding:10px}.panel{padding:13px}}
+@media print{header,.tabs,.no-print,.actions{display:none!important}body{background:white}.panel{box-shadow:none;border:1px solid #ddd}main{max-width:none;padding:0}}
+</style></head>
+<body>
+<header><h1>BWL Wash Report</h1><p>Bright Wash Limited · Offline Wash Reporting</p></header>
+<main>
+<div class="tabs no-print">
+<button class="tab active" data-tab="entry">নতুন এন্ট্রি</button>
+<button class="tab" data-tab="summary">শিফট সামারি</button>
+<button class="tab" data-tab="machines">মেশিন তালিকা</button>
+</div>
+<section id="entry" class="panel">
+<h2>Wash Entry</h2>
+<div class="grid">
+<div><label>Date</label><input id="date" type="date"></div>
+<div><label>Shift</label><select id="shift"><option>Day</option><option>Night</option></select></div>
+<div><label>Machine No</label><input id="machine" type="number" min="1" placeholder="যেমন 44"></div>
+<div><label>Line No</label><input id="line" placeholder="Auto / লিখুন"></div>
+<div><label>Brand</label><input id="brand" readonly placeholder="Auto Brand"></div>
+<div><label>Wash Type</label><select id="wash"><option>Re-Wash</option><option>Rinse-Wash</option><option>Water-Wash</option></select></div>
+<div><label>Start Time</label><input id="start" type="time"></div>
+<div><label>End Time</label><input id="end" type="time"></div>
+<div><label>Batch Quantity</label><input id="qty" type="number" min="0" placeholder="0"></div>
+</div>
+<div class="hint" id="machineHint">Machine No দিলে পরিচিত মেশিনের Brand স্বয়ংক্রিয়ভাবে আসবে। Line No প্রয়োজন হলে লিখুন।</div>
+<div class="actions no-print"><button class="primary" id="save">Submit Entry</button><button id="clear">Clear</button></div>
+</section>
+<section id="summary" class="hidden">
+<div class="panel"><h2>Shift Summary</h2><div class="grid">
+<div><label>Summary Date</label><input id="filterDate" type="date"></div>
+<div><label>Shift</label><select id="filterShift"><option value="All">All Shifts</option><option>Day</option><option>Night</option></select></div>
+</div><div class="stats" style="margin-top:13px">
+<div class="stat"><b id="totalEntries">0</b><span>Total Entries</span></div>
+<div class="stat"><b id="totalQty">0</b><span>Total Quantity</span></div>
+<div class="stat"><b id="totalMachines">0</b><span>Machines</span></div>
+</div></div>
+<div class="panel"><h2>Wash Type Summary</h2><div class="tablewrap"><table><thead><tr><th>Wash Type</th><th>Entries</th><th>Quantity</th></tr></thead><tbody id="washSummary"></tbody></table></div></div>
+<div class="panel"><h2>Machine-wise Summary</h2><div class="tablewrap"><table><thead><tr><th>Machine</th><th>Brand</th><th>Line</th><th>Entries</th><th>Quantity</th></tr></thead><tbody id="machineSummary"></tbody></table></div></div>
+<div class="panel"><h2>All Entries</h2><div class="tablewrap"><table><thead><tr><th>Date</th><th>Shift</th><th>Machine</th><th>Brand</th><th>Wash</th><th>Time</th><th>Qty</th><th class="no-print">Action</th></tr></thead><tbody id="entries"></tbody></table></div>
+<div class="actions no-print"><button class="primary" id="pdf">Print / Save PDF</button><button id="csv">Download CSV</button><button id="share">Share WhatsApp</button><button class="danger" id="deleteAll">Delete All Data</button></div>
+</div></section>
+<section id="machines" class="panel hidden"><h2>Machine Brand Mapping</h2><p class="hint">বর্তমান দেওয়া তালিকা অনুযায়ী সাজানো। Machine 53 = Yilmak.</p><div class="tablewrap"><table><thead><tr><th>Brand</th><th>Machine Numbers</th></tr></thead><tbody>
+<tr><td>Belly</td><td>1, 2, 17, 18, 19, 20, 35, 36, 37, 38, 54</td></tr>
+<tr><td>Yilmak</td><td>3, 4, 15, 16, 21, 22, 33, 34, 39–53</td></tr>
+<tr><td>Danish</td><td>5, 8, 11, 27</td></tr>
+</tbody></table></div><p class="hint">অন্য Machine No হলে Brand নিজে লিখে দিতে হবে।</p></section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const map={};
+[1,2,17,18,19,20,35,36,37,38,54].forEach(n=>map[n]="Belly");
+[3,4,15,16,21,22,33,34,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53].forEach(n=>map[n]="Yilmak");
+[5,8,11,27].forEach(n=>map[n]="Danish");
+let data=JSON.parse(localStorage.getItem("bwlWashReport")||"[]");
+$("date").value=new Date().toLocaleDateString("en-CA");
+$("filterDate").value=$("date").value;
+function machineChange(){let n=+$("machine").value,b=map[n]||"";$("brand").value=b;$("machineHint").textContent=b?`Machine ${n} · ${b} Machine`:"Machine তালিকায় না থাকলে Brand হাতে লিখুন।";$("brand").readOnly=!!b}
+$("machine").addEventListener("input",machineChange);
+$("save").onclick=()=>{let v={id:Date.now(),date:$("date").value,shift:$("shift").value,machine:$("machine").value,line:$("line").value,brand:$("brand").value,wash:$("wash").value,start:$("start").value,end:$("end").value,qty:Number($("qty").value||0)};
+if(!v.date||!v.machine||!v.brand||!v.qty){alert("Date, Machine No, Brand এবং Batch Quantity পূরণ করুন।");return}
+data.push(v);localStorage.setItem("bwlWashReport",JSON.stringify(data));alert("Entry saved on this device.");$("machine").value=$("line").value=$("brand").value=$("start").value=$("end").value=$("qty").value="";$("brand").readOnly=true;render()};
+$("clear").onclick=()=>{["machine","line","brand","start","end","qty"].forEach(x=>$(x).value="");$("brand").readOnly=true};
+function filtered(){return data.filter(x=>(!$("filterDate").value||x.date===$("filterDate").value)&&($("filterShift").value==="All"||x.shift===$("filterShift").value))}
+function render(){let d=filtered(),sum=d.reduce((a,x)=>a+x.qty,0);$("totalEntries").textContent=d.length;$("totalQty").textContent=sum;$("totalMachines").textContent=new Set(d.map(x=>x.machine)).size;
+$("washSummary").innerHTML=["Re-Wash","Rinse-Wash","Water-Wash"].map(w=>{let a=d.filter(x=>x.wash===w);return `<tr><td>${w}</td><td>${a.length}</td><td>${a.reduce((s,x)=>s+x.qty,0)}</td></tr>`}).join("");
+let groups={};d.forEach(x=>{let k=x.machine;if(!groups[k])groups[k]={...x,count:0,qty:0};groups[k].count++;groups[k].qty+=x.qty});
+$("machineSummary").innerHTML=Object.values(groups).sort((a,b)=>+a.machine- +b.machine).map(x=>`<tr><td>${x.machine}</td><td>${x.brand}</td><td>${x.line||"-"}</td><td>${x.count}</td><td>${x.qty}</td></tr>`).join("")||'<tr><td colspan="5">No data</td></tr>';
+$("entries").innerHTML=d.slice().reverse().map(x=>`<tr><td>${x.date}</td><td>${x.shift}</td><td>${x.machine}</td><td>${x.brand}</td><td>${x.wash}</td><td>${x.start||"-"}–${x.end||"-"}</td><td>${x.qty}</td><td class="no-print"><button class="small danger" onclick="removeEntry(${x.id})">Delete</button></td></tr>`).join("")||'<tr><td colspan="8">No entries for this filter</td></tr>'}
+window.removeEntry=id=>{data=data.filter(x=>x.id!==id);localStorage.setItem("bwlWashReport",JSON.stringify(data));render()};
+$("filterDate").onchange=render;$("filterShift").onchange=render;
+document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.remove("active"));b.classList.add("active");["entry","summary","machines"].forEach(id=>$(id).classList.toggle("hidden",id!==b.dataset.tab));if(b.dataset.tab==="summary")render()});
+$("pdf").onclick=()=>window.print();
+$("csv").onclick=()=>{let d=filtered(),head=["Date","Shift","Machine","Line","Brand","Wash Type","Start","End","Quantity"];let rows=d.map(x=>[x.date,x.shift,x.machine,x.line,x.brand,x.wash,x.start,x.end,x.qty]);let csv=[head,...rows].map(r=>r.map(v=>'"'+String(v??"").replaceAll('"','""')+'"').join(",")).join("\n");let a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["\ufeff"+csv],{type:"text/csv;charset=utf-8"}));a.download="BWL-Wash-Report.csv";a.click();URL.revokeObjectURL(a.href)};
+$("share").onclick=()=>{let d=filtered(),msg=`BWL Wash Report\nDate: ${$("filterDate").value||"All"}\nShift: ${$("filterShift").value}\nEntries: ${d.length}\nTotal Quantity: ${d.reduce((s,x)=>s+x.qty,0)}\n`+["Re-Wash","Rinse-Wash","Water-Wash"].map(w=>`${w}: ${d.filter(x=>x.wash===w).reduce((s,x)=>s+x.qty,0)}`).join("\n");window.open("https://wa.me/?text="+encodeURIComponent(msg),"_blank")};
+$("deleteAll").onclick=()=>{if(confirm("এই ডিভাইসের সব রিপোর্ট মুছে ফেলবেন?")){data=[];localStorage.setItem("bwlWashReport","[]");render()}};
+render();
+</script></body></html>
