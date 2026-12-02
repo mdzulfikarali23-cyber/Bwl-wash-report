@@ -1,1 +1,75 @@
 
+
+name: Build BWL Wash Report APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - bright-wash-limited
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Get Latest Code
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - name: Prepare Web App
+        run: |
+          mkdir -p www
+          rsync -a \
+            --exclude='.git' \
+            --exclude='.github' \
+            --exclude='android' \
+            --exclude='node_modules' \
+            --exclude='www' \
+            ./ www/
+          test -f www/index.html
+
+      - name: Install Capacitor
+        run: |
+          npm init -y
+          npm install @capacitor/core@6.2.1 @capacitor/android@6.2.1
+          npm install --save-dev @capacitor/cli@6.2.1
+
+      - name: Configure App
+        run: |
+          cat > capacitor.config.json <<'EOF'
+          {
+            "appId": "com.bwl.washreport",
+            "appName": "BWL Wash Report",
+            "webDir": "www"
+          }
+          EOF
+
+      - name: Add Android
+        run: npx cap add android
+
+      - name: Sync Android
+        run: npx cap sync android
+
+      - name: Build APK
+        run: |
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleDebug
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: BWL-Wash-Report-APK
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
