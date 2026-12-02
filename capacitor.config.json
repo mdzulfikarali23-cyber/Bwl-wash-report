@@ -1,0 +1,7 @@
+
+{
+  "appId": "com.brightwash.bwlwashreport",
+  "appName": "BWL Wash Report",
+  "webDir": ".",
+  "bundledWebRuntime": false
+}
