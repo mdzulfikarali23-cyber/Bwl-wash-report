@@ -6,207 +6,487 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#087f86">
 <title>BWL Wash Report</title>
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%23087f86'/%3E%3Cpath d='M26 12h48l-4 26-5 49H51l-2-34-3 34H29l-2-49z' fill='%23246da5' stroke='white' stroke-width='3'/%3E%3C/svg%3E">
+
 <style>
-:root{--aqua:#08a6a6;--deep:#087f86;--bg:#eafafa;--ink:#163b42}
+:root{
+--aqua:#08a6a6;
+--deep:#087f86;
+--light:#eafafa;
+--ink:#163b42;
+--white:#ffffff;
+--border:#d6eeee;
+}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,sans-serif}
-header{background:linear-gradient(135deg,#08a6a6,#087f86);color:white;padding:18px;border-radius:0 0 22px 22px}
-.brand{display:flex;align-items:center;gap:12px}
-.logo{width:65px;height:65px;background:#ffffff22;border-radius:14px;padding:5px}
-header h1{font-size:22px;margin:0 0 5px}
-header p{margin:0;font-size:13px}
-main{max-width:850px;margin:14px auto;padding:0 12px 30px}
-.card{background:white;border-radius:16px;padding:15px;margin:12px 0;box-shadow:0 3px 14px #0b77771a}
-h2{font-size:18px;color:var(--deep);margin:0 0 13px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}
-label{display:block;font-size:14px;font-weight:bold;margin-bottom:6px}
-input,select{width:100%;padding:12px;border:1px solid #b8dada;border-radius:10px;font-size:16px;background:white;color:var(--ink)}
+body{
+margin:0;
+background:var(--light);
+color:var(--ink);
+font-family:Arial,sans-serif;
+}
+header{
+background:linear-gradient(135deg,#08a6a6,#087f86);
+color:white;
+padding:18px 15px;
+border-radius:0 0 22px 22px;
+box-shadow:0 4px 15px #087f8630;
+}
+.brand{
+display:flex;
+align-items:center;
+gap:13px;
+}
+.logo{
+width:68px;
+height:68px;
+background:#ffffff22;
+border-radius:15px;
+padding:5px;
+}
+header h1{
+font-size:22px;
+margin:0 0 5px;
+}
+header p{
+font-size:12px;
+margin:0;
+color:#d9ffff;
+}
+main{
+max-width:850px;
+margin:15px auto;
+padding:0 12px 30px;
+}
+.card{
+background:white;
+border-radius:16px;
+padding:16px;
+margin:13px 0;
+box-shadow:0 3px 14px #087f8615;
+}
+h2{
+font-size:18px;
+color:var(--deep);
+margin:0 0 14px;
+}
+.grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:12px;
+}
+label{
+display:block;
+font-size:13px;
+font-weight:bold;
+margin-bottom:6px;
+}
+input,select{
+width:100%;
+padding:12px;
+border:1px solid #c5e2e2;
+border-radius:10px;
+background:#fbffff;
+font-size:15px;
+color:var(--ink);
+outline:none;
+}
+input:focus,select:focus{
+border-color:var(--aqua);
+box-shadow:0 0 0 2px #08a6a620;
+}
 .full{grid-column:1/-1}
-button{border:0;border-radius:10px;padding:12px 14px;font-weight:bold;font-size:14px;cursor:pointer}
-.primary{background:var(--aqua);color:white;width:100%;font-size:17px;padding:15px;margin-top:13px}
-.secondary{background:#e0f5f4;color:#075e63}
-.danger{background:#ffe8e8;color:#a22}
-.actions{display:flex;gap:8px;flex-wrap:wrap}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.stat{background:#e8fafa;border-radius:12px;padding:12px;text-align:center}
-.stat b{display:block;font-size:21px;color:var(--deep)}
-.stat small{font-size:12px}
-.tablewrap{overflow:auto}
-table{width:100%;min-width:500px;border-collapse:collapse;font-size:13px}
-th,td{text-align:left;padding:10px 7px;border-bottom:1px solid #e2eeee}
-th{color:var(--deep);background:#f1fbfb}
-.item{border:1px solid #d9eeee;border-radius:10px;padding:11px;margin:8px 0;line-height:1.6}
-.note,.status{font-size:12px;color:#638589;line-height:1.5}
+button{
+border:0;
+border-radius:10px;
+padding:12px 15px;
+font-size:14px;
+font-weight:bold;
+cursor:pointer;
+}
+.primary{
+background:var(--aqua);
+color:white;
+width:100%;
+padding:15px;
+font-size:16px;
+margin-top:12px;
+}
+.secondary{
+background:#e0f5f4;
+color:#075e63;
+}
+.danger{
+background:#ffe8e8;
+color:#a22;
+}
+.actions{
+display:flex;
+gap:9px;
+flex-wrap:wrap;
+}
+.stats{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:8px;
+}
+.stat{
+background:#e8fafa;
+border-radius:12px;
+padding:12px 5px;
+text-align:center;
+}
+.stat b{
+display:block;
+font-size:21px;
+color:var(--deep);
+}
+.stat small{
+font-size:11px;
+color:#53777a;
+}
+.item{
+border:1px solid var(--border);
+border-radius:11px;
+padding:12px;
+margin:9px 0;
+line-height:1.7;
+font-size:13px;
+}
+.note,.status{
+font-size:12px;
+color:#638589;
+line-height:1.6;
+}
 .hidden{display:none!important}
-.empty{text-align:center;color:#68888b;padding:18px}
-footer{text-align:center;color:#638589;font-size:12px;padding:18px}
-@media(max-width:430px){.stats{gap:5px}.stat{padding:9px}.stat b{font-size:18px}}
+.empty{
+text-align:center;
+color:#68888b;
+padding:18px;
+}
+.tablewrap{overflow-x:auto}
+table{
+width:100%;
+min-width:500px;
+border-collapse:collapse;
+font-size:13px;
+}
+th,td{
+text-align:left;
+padding:10px 8px;
+border-bottom:1px solid #e2eeee;
+}
+th{
+background:#effafa;
+color:var(--deep);
+}
+footer{
+text-align:center;
+font-size:12px;
+color:#638589;
+padding:20px;
+}
+@media(max-width:430px){
+.stats{gap:5px}
+.stat{padding:10px 3px}
+.stat b{font-size:18px}
+}
 </style>
 </head>
+
 <body>
+
 <header>
 <div class="brand">
+
 <svg class="logo" viewBox="0 0 100 100">
-<path d="M26 12h48l-4 26-5 49H51l-2-34-3 34H29l-2-49z" fill="#246da5" stroke="white" stroke-width="3"/>
+<path d="M26 12h48l-4 26-5 49H51l-2-34-3 34H29l-2-49z"
+fill="#246da5" stroke="white" stroke-width="3"/>
 <path d="M26 12h48l-2 14H28z" fill="#174f83"/>
-<path d="M50 13v39M28 26l3 58m39-58-4 58" fill="none" stroke="#9bc9e8" stroke-width="2" stroke-dasharray="3 3"/>
-<path d="M18 59q12-12 24 0t24 0 20 0" fill="none" stroke="#bff8ff" stroke-width="4"/>
+<path d="M50 13v39M28 26l3 58m39-58-4 58"
+fill="none" stroke="#9bc9e8" stroke-width="2"
+stroke-dasharray="3 3"/>
+<path d="M18 59q12-12 24 0t24 0 20 0"
+fill="none" stroke="#bff8ff" stroke-width="4"/>
 </svg>
-<div><h1>BWL Wash Report</h1><p>Bright Wash Limited · Denim Washing Report</p></div>
+
+<div>
+<h1>BWL Wash Report</h1>
+<p>BRIGHT WASH LIMITED</p>
+<p>DENIM WASHING REPORT SYSTEM</p>
+</div>
+
 </div>
 </header>
+
 <main>
 
+<!-- ACCOUNT SECTION -->
 <section class="card">
-<h2>Account / Login</h2>
-<p id="authStatus" class="status">Guest Mode: সবাই রিপোর্ট দেখতে পারবে। রিপোর্ট যোগ করতে Login করতে হবে।</p>
-<div id="guestButtons" class="actions">
-<button class="secondary" onclick="showLogin('login')">Login</button>
-<button class="secondary" onclick="showLogin('register')">Create Account</button>
-</div>
-<div id="loginBox" class="hidden">
-<div class="grid">
-<div class="full">
-<label>Email</label>
-<input id="email" type="email" placeholder="Enter email">
-</div>
-<div class="full">
-<label>Password</label>
-<input id="password" type="password" placeholder="Password">
-</div>
-</div>
-<div class="actions" style="margin-top:10px">
-<button class="secondary" onclick="loginUser()">Login</button>
-<button class="secondary" onclick="registerUser()">Create Account</button>
-<button class="danger" onclick="hideLogin()">Cancel</button>
-</div>
-</div>
-<button id="logoutBtn" class="danger hidden" onclick="logoutUser()">Logout</button>
+  <h2>Welcome to BWL Wash Report</h2>
+  <p class="note">Login করুন অথবা Account ছাড়াই রিপোর্ট দেখুন।</p>
+
+  <div id="guestButtons" class="actions">
+    <button class="primary" onclick="showAccount('login')">Login</button>
+    <button class="secondary" onclick="showAccount('register')">Create New Account</button>
+    <button class="secondary" onclick="showAccount('reset')">Forgot Password?</button>
+  </div>
+
+  <div id="accountBox" class="hidden">
+    <h2 id="accountTitle">Login</h2>
+
+    <div class="grid">
+      <div class="full">
+        <label>Email Address</label>
+        <input id="accountEmail" type="email" placeholder="Enter your email">
+      </div>
+
+      <div class="full" id="passwordField">
+        <label>Password</label>
+        <input id="accountPassword" type="password" placeholder="Enter password">
+      </div>
+
+      <div class="full hidden" id="confirmField">
+        <label>Confirm Password</label>
+        <input id="confirmPassword" type="password" placeholder="Confirm password">
+      </div>
+    </div>
+
+    <p id="accountMessage" class="status"></p>
+
+    <button class="primary" id="accountAction" onclick="accountSubmit()">Login</button>
+
+    <div class="actions" style="margin-top:10px">
+      <button class="secondary" onclick="showAccount('login')">Back to Login</button>
+      <button class="danger" onclick="hideAccount()">Cancel</button>
+    </div>
+  </div>
+
+  <div id="loggedInBox" class="hidden">
+    <p id="authStatus" class="status">Logged in</p>
+    <button class="danger" onclick="logoutUser()">Logout</button>
+  </div>
+
+  <p id="guestStatus" class="note">Guest Mode: আপনি Login ছাড়াই রিপোর্ট দেখতে পারবেন।</p>
 </section>
 
-<section class="card">
-<h2>New Wash Report</h2>
-<p id="writeNotice" class="note">রিপোর্ট যোগ করতে Login করুন।</p>
-<div class="grid">
-<div>
-<label>Factory</label>
-<select id="factory">
-<option>BWL-01</option>
-<option>BWL-02</option>
-</select>
-</div>
-<div>
-<label>Date</label>
-<input type="date" id="date">
-</div>
-<div>
-<label>Shift</label>
-<select id="shift">
-<option>Day</option>
-<option>Night</option>
-</select>
-</div>
-<div>
-<label>Line No</label>
-<input type="number" id="line" min="1" placeholder="Line No">
-</div>
-<div>
-<label>Machine No</label>
-<select id="machine"></select>
-</div>
-<div>
-<label>Washing Type</label>
-<select id="washType">
-<option>Re-Wash</option>
-<option>Rinse-Wash</option>
-<option>Water-Wash</option>
-</select>
-</div>
-<div>
-<label>Washing Time</label>
-<input type="text" id="washingTime" placeholder="Example: 45 min">
-</div>
-<div>
-<label>Quantity (Pcs)</label>
-<input type="number" id="quantity" min="1" placeholder="Quantity">
-</div>
-<div>
-<label>In Time</label>
-<input type="time" id="inTime">
-</div>
-<div>
-<label>Out Time</label>
-<input type="time" id="outTime">
-</div>
-<div class="full">
-<label>Washing Duration</label>
-<input id="duration" type="text" readonly placeholder="Automatic calculation">
-</div>
-</div>
-<button class="primary" id="saveBtn" onclick="saveReport()">Save Wash Report</button>
+<!-- ================= REPORT ENTRY ================= -->
+<section class="card" id="reportEntry">
+  <h2>📝 New Wash Report</h2>
+  <p class="note">নতুন ওয়াশ রিপোর্টের তথ্য সঠিকভাবে পূরণ করুন।</p>
+
+  <div class="grid">
+    <div>
+      <label for="factory">Factory *</label>
+      <select id="factory" required>
+        <option value="BWL-01">BWL-01</option>
+        <option value="BWL-02">BWL-02</option>
+      </select>
+    </div>
+
+    <div>
+      <label for="reportDate">Date *</label>
+      <input type="date" id="reportDate" required>
+    </div>
+
+    <div>
+      <label for="shift">Shift *</label>
+      <select id="shift" required>
+        <option value="Day">Day Shift</option>
+        <option value="Night">Night Shift</option>
+      </select>
+    </div>
+
+    <div>
+      <label for="lineNo">Line No *</label>
+      <input type="number" id="lineNo" min="1" placeholder="Enter line number" required>
+    </div>
+
+    <div>
+      <label for="machineNo">Machine No *</label>
+      <select id="machineNo" required>
+        <option value="">Select Machine</option>
+      </select>
+    </div>
+
+    <div>
+      <label for="washType">Wash Type *</label>
+      <select id="washType" required>
+        <option value="Re-Wash">Re-Wash</option>
+        <option value="Rinse-Wash">Rinse-Wash</option>
+        <option value="Water-Wash">Water-Wash</option>
+      </select>
+    </div>
+
+    <div>
+      <label for="washingTime">Washing Time (Minutes) *</label>
+      <input type="number" id="washingTime" min="0" step="1" placeholder="Minutes" required>
+    </div>
+
+    <div>
+      <label for="quantity">Quantity (Pcs) *</label>
+      <input type="number" id="quantity" min="1" step="1" placeholder="Enter quantity" required>
+    </div>
+
+    <div>
+      <label for="inTime">In Time *</label>
+      <input type="time" id="inTime" required>
+    </div>
+
+    <div>
+      <label for="outTime">Out Time *</label>
+      <input type="time" id="outTime" required>
+    </div>
+
+    <div class="full">
+      <label for="duration">Washing Duration</label>
+      <input type="text" id="duration" readonly placeholder="Automatically calculated">
+    </div>
+  </div>
+
+  <p id="saveMessage" class="status"></p>
+  <button class="primary" id="saveBtn" onclick="saveReport()">
+    Save Wash Report
+  </button>
+  <p class="note">শুধুমাত্র Login করা Account থেকে রিপোর্ট Save করা যাবে। Guest Mode-এ রিপোর্ট দেখা যাবে।</p>
 </section>
 
-<section class="card">
-<h2>Shift Summary</h2>
-<div class="grid">
-<div>
-<label>Factory</label>
-<select id="filterFactory" onchange="renderReports()">
-<option value="ALL">All Factories</option>
-<option>BWL-01</option>
-<option>BWL-02</option>
-</select>
-</div>
-<div>
-<label>Date</label>
-<input type="date" id="filterDate" onchange="renderReports()">
-</div>
-<div>
-<label>Shift</label>
-<select id="filterShift" onchange="renderReports()">
-<option value="ALL">All Shifts</option>
-<option>Day</option>
-<option>Night</option>
-</select>
-</div>
-</div>
-<div class="stats" style="margin-top:13px">
-<div class="stat"><b id="totalPcs">0</b><small>Total Pcs</small></div>
-<div class="stat"><b id="totalEntries">0</b><small>Total Entries</small></div>
-<div class="stat"><b id="totalMachines">0</b><small>Machines Used</small></div>
-</div>
+<!-- ================= SHIFT SUMMARY ================= -->
+<section class="card" id="shiftSummary">
+  <h2>📊 Shift Summary</h2>
+  <p class="note">Factory, Date এবং Shift অনুযায়ী সব রিপোর্টের হিসাব দেখুন।</p>
+
+  <div class="grid">
+    <div>
+      <label for="summaryFactory">Factory</label>
+      <select id="summaryFactory" onchange="renderAll()">
+        <option value="All">All Factory</option>
+        <option value="BWL-01">BWL-01</option>
+        <option value="BWL-02">BWL-02</option>
+      </select>
+    </div>
+
+    <div>
+      <label for="summaryDate">Date</label>
+      <input type="date" id="summaryDate" onchange="renderAll()">
+    </div>
+
+    <div class="full">
+      <label for="summaryShift">Shift</label>
+      <select id="summaryShift" onchange="renderAll()">
+        <option value="All">All Shift</option>
+        <option value="Day">Day Shift</option>
+        <option value="Night">Night Shift</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="stats">
+    <div class="stat">
+      <strong id="totalPcs">0</strong>
+      <span>Total Pcs</span>
+    </div>
+    <div class="stat">
+      <strong id="totalEntries">0</strong>
+      <span>Total Entries</span>
+    </div>
+    <div class="stat">
+      <strong id="totalMachines">0</strong>
+      <span>Machines Used</span>
+    </div>
+  </div>
+
+  <div class="grid">
+    <div class="stat">
+      <strong id="totalWashingTime">0</strong>
+      <span>Total Washing Time (Min)</span>
+    </div>
+    <div class="stat">
+      <strong id="totalDuration">0</strong>
+      <span>Total Machine Duration (Min)</span>
+    </div>
+  </div>
 </section>
 
-<section class="card">
-<h2>Machine-wise Summary</h2>
-<label>Select Machine</label>
-<select id="machineFilter" onchange="renderMachineSummary()">
-<option value="ALL">Select Machine</option>
-</select>
-<div id="machineSummary" class="empty">মেশিন নির্বাচন করুন</div>
+<!-- ================= MACHINE WISE SUMMARY ================= -->
+<section class="card" id="machineWiseSummary">
+  <h2>⚙️ Machine-wise Summary</h2>
+  <p class="note">প্রতিটি মেশিনের রিপোর্ট আলাদাভাবে দেখতে পারবেন।</p>
+
+  <div class="grid">
+    <div>
+      <label for="machineSummaryFilter">Select Machine</label>
+      <select id="machineSummaryFilter" onchange="renderAll()">
+        <option value="All">All Machines</option>
+      </select>
+    </div>
+
+    <div>
+      <label for="machineFactoryFilter">Factory</label>
+      <select id="machineFactoryFilter" onchange="renderAll()">
+        <option value="All">All Factory</option>
+        <option value="BWL-01">BWL-01</option>
+        <option value="BWL-02">BWL-02</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="stats">
+    <div class="stat">
+      <strong id="machineTotalPcs">0</strong>
+      <span>Total Pcs</span>
+    </div>
+    <div class="stat">
+      <strong id="machineTotalEntries">0</strong>
+      <span>Total Entries</span>
+    </div>
+    <div class="stat">
+      <strong id="machineWashingTime">0</strong>
+      <span>Washing Time (Min)</span>
+    </div>
+  </div>
+
+  <div id="machineSummary" class="tablewrap">
+    <p class="empty">Select a machine to view its summary.</p>
+  </div>
 </section>
 
-<section class="card">
-<h2>Report Details</h2>
-<div class="actions">
-<button class="secondary" onclick="downloadJPG()">Save Summary JPG</button>
-<button class="secondary" onclick="shareWhatsApp()">WhatsApp Share</button>
-<button class="danger" onclick="clearShift()">Clear This Shift</button>
-</div>
-<div id="reportDetails">
-<p class="empty">No report found</p>
-</div>
+<!-- ================= REPORT DETAILS ================= -->
+<section class="card" id="reportDetailsSection">
+  <h2>📋 Report Details</h2>
+  <p class="note">সকল সংরক্ষিত রিপোর্ট এখানে দেখা যাবে।</p>
+
+  <div class="actions">
+    <button class="secondary" onclick="saveSummaryJPG()">
+      Save Summary JPG
+    </button>
+    <button class="secondary" onclick="shareWhatsApp()">
+      WhatsApp Share
+    </button>
+    <button class="danger" onclick="clearThisShift()">
+      Clear This Shift
+    </button>
+  </div>
+
+  <div id="reportDetails" class="tablewrap">
+    <p class="empty">Loading reports...</p>
+  </div>
 </section>
-<footer>BWL Wash Report · Bright Wash Limited</footer>
+
+<footer>
+  <strong>BWL Wash Report</strong>
+  <p>BRIGHT WASH LIMITED</p>
+  <p>Denim Washing Report System</p>
+</footer>
 </main>
-</body>
-</html>
-
+<!-- FIREBASE SDK -->
 <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
 
 <script>
+// ================= FIREBASE CONFIG =================
+
 const firebaseConfig = {
   apiKey: "AIzaSyAK8m9e7Z00yc0e__3s_FM1cpy-xXrOC2w",
   authDomain: "bwl-wash-report-7064a.firebaseapp.com",
@@ -218,857 +498,731 @@ const firebaseConfig = {
 };
 
 firebase.initializeApp(firebaseConfig);
+
 const auth = firebase.auth();
 const db = firebase.firestore();
 
 let currentUser = null;
-let reports = [];
+let allReports = [];
 
-function showLogin(mode) {
-  document.getElementById("loginBox").classList.remove("hidden");
-  document.getElementById("password").placeholder =
-    mode === "register" ? "Create password (minimum 6 characters)" : "Password";
+// ================= AUTH PERSISTENCE =================
+
+auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL)
+.catch(error => {
+  console.error("Persistence Error:", error);
+});
+
+// ================= ACCOUNT FORM =================
+
+let accountMode = "login";
+
+function showAccount(mode) {
+  accountMode = mode;
+
+  document.getElementById("accountBox").classList.remove("hidden");
+  document.getElementById("loggedInBox").classList.add("hidden");
+  document.getElementById("guestButtons").classList.add("hidden");
+
+  const title = document.getElementById("accountTitle");
+  const action = document.getElementById("accountAction");
+  const password = document.getElementById("passwordField");
+  const confirm = document.getElementById("confirmField");
+  const message = document.getElementById("accountMessage");
+
+  message.textContent = "";
+  document.getElementById("accountPassword").value = "";
+  document.getElementById("confirmPassword").value = "";
+
+  if (mode === "login") {
+    title.textContent = "Login to Account";
+    action.textContent = "Login";
+    password.classList.remove("hidden");
+    confirm.classList.add("hidden");
+  }
+
+  else if (mode === "register") {
+    title.textContent = "Create New Account";
+    action.textContent = "Create Account";
+    password.classList.remove("hidden");
+    confirm.classList.remove("hidden");
+  }
+
+  else if (mode === "reset") {
+    title.textContent = "Recover Password";
+    action.textContent = "Send Reset Link";
+    password.classList.add("hidden");
+    confirm.classList.add("hidden");
+  }
 }
 
-function hideLogin() {
-  document.getElementById("loginBox").classList.add("hidden");
+function hideAccount() {
+  document.getElementById("accountBox").classList.add("hidden");
+  document.getElementById("guestButtons").classList.remove("hidden");
+  document.getElementById("accountMessage").textContent = "";
 }
 
-function loginUser() {
-  const email = document.getElementById("email").value.trim();
-  const password = document.getElementById("password").value;
-  if (!email || !password) return alert("Email ও Password দিন");
-  auth.signInWithEmailAndPassword(email, password)
-    .then(() => hideLogin())
-    .catch(e => alert(e.message));
+// ================= ERROR MESSAGE =================
+
+function authErrorMessage(error) {
+  const messages = {
+    "auth/invalid-email": "Email Address সঠিক নয়।",
+    "auth/user-not-found": "এই Email দিয়ে Account পাওয়া যায়নি।",
+    "auth/wrong-password": "Password সঠিক নয়।",
+    "auth/invalid-credential": "Email অথবা Password সঠিক নয়।",
+    "auth/email-already-in-use": "এই Email দিয়ে Account আগে থেকেই আছে।",
+    "auth/weak-password": "Password কমপক্ষে ৬ অক্ষরের হতে হবে।",
+    "auth/too-many-requests": "অনেকবার চেষ্টা হয়েছে। কিছুক্ষণ পরে চেষ্টা করুন।",
+    "auth/network-request-failed": "Internet Connection পরীক্ষা করুন।",
+    "auth/operation-not-allowed": "Firebase-এ Email/Password Login চালু করুন।"
+  };
+
+  return messages[error.code] || "সমস্যা হয়েছে: " + error.message;
 }
 
-function registerUser() {
-  const email = document.getElementById("email").value.trim();
-  const password = document.getElementById("password").value;
-  if (!email || password.length < 6)
-    return alert("সঠিক Email এবং কমপক্ষে ৬ অক্ষরের Password দিন");
-  auth.createUserWithEmailAndPassword(email, password)
-    .then(() => hideLogin())
-    .catch(e => alert(e.message));
+// ================= ACCOUNT SUBMIT =================
+
+async function accountSubmit() {
+  const email = document.getElementById("accountEmail").value.trim();
+  const password = document.getElementById("accountPassword").value;
+  const confirmPassword = document.getElementById("confirmPassword").value;
+  const message = document.getElementById("accountMessage");
+  const button = document.getElementById("accountAction");
+
+  if (!email) {
+    message.textContent = "Email Address লিখুন।";
+    return;
+  }
+
+  if (accountMode !== "reset" && !password) {
+    message.textContent = "Password লিখুন।";
+    return;
+  }
+
+  if (accountMode === "register") {
+    if (password.length < 6) {
+      message.textContent = "Password কমপক্ষে ৬ অক্ষরের হতে হবে।";
+      return;
+    }
+
+    if (password !== confirmPassword) {
+      message.textContent = "দুটি Password মিলছে না।";
+      return;
+    }
+  }
+
+  button.disabled = true;
+  message.textContent = "Please wait...";
+
+  try {
+    if (accountMode === "login") {
+      await auth.signInWithEmailAndPassword(email, password);
+      message.textContent = "Login Successful!";
+    }
+
+    else if (accountMode === "register") {
+      await auth.createUserWithEmailAndPassword(email, password);
+      message.textContent = "Account Created Successfully!";
+    }
+
+    else if (accountMode === "reset") {
+      await auth.sendPasswordResetEmail(email);
+      message.textContent = "Password Reset Link আপনার Email-এ পাঠানো হয়েছে।";
+    }
+  }
+
+  catch (error) {
+    message.textContent = authErrorMessage(error);
+  }
+
+  finally {
+    button.disabled = false;
+  }
 }
 
-function logoutUser() {
-  auth.signOut();
-}
+// ================= LOGIN STATUS =================
 
 auth.onAuthStateChanged(user => {
   currentUser = user;
-  document.getElementById("authStatus").textContent =
-    user ? "Logged in: " + user.email : "Guest Mode: সবাই রিপোর্ট দেখতে পারবে।";
-  document.getElementById("guestButtons").classList.toggle("hidden", !!user);
-  document.getElementById("logoutBtn").classList.toggle("hidden", !user);
-  document.getElementById("saveBtn").disabled = !user;
-  document.getElementById("writeNotice").textContent =
-    user ? "আপনি রিপোর্ট যোগ করতে পারবেন।" : "রিপোর্ট যোগ করতে Login করুন।";
-  document.getElementById("saveBtn").style.opacity = user ? "1" : ".5";
+
+  const guestButtons = document.getElementById("guestButtons");
+  const accountBox = document.getElementById("accountBox");
+  const loggedInBox = document.getElementById("loggedInBox");
+  const guestStatus = document.getElementById("guestStatus");
+  const authStatus = document.getElementById("authStatus");
+  const saveBtn = document.getElementById("saveBtn");
+
+  if (user) {
+    guestButtons.classList.add("hidden");
+    accountBox.classList.add("hidden");
+    loggedInBox.classList.remove("hidden");
+
+    authStatus.textContent = "Logged in: " + user.email;
+    guestStatus.textContent = "আপনি Login অবস্থায় আছেন।";
+    saveBtn.disabled = false;
+  }
+
+  else {
+    guestButtons.classList.remove("hidden");
+    accountBox.classList.add("hidden");
+    loggedInBox.classList.add("hidden");
+
+    guestStatus.textContent = "Guest Mode: রিপোর্ট দেখতে পারবেন, Save করতে পারবেন না।";
+    saveBtn.disabled = true;
+  }
 });
+
+// ================= LOGOUT =================
+
+async function logoutUser() {
+  if (!confirm("আপনি কি Logout করতে চান?")) return;
+
+  try {
+    await auth.signOut();
+    alert("Logout Successful!");
+  }
+
+  catch (error) {
+    alert(authErrorMessage(error));
+  }
+}
+</script>
+<script>
+// ================= MACHINE LIST 1-80 =================
+
+const machineSelect = document.getElementById("machineNo");
+const machineSummaryFilter = document.getElementById("machineSummaryFilter");
+
+for (let i = 1; i <= 80; i++) {
+  const option = document.createElement("option");
+  option.value = String(i);
+  option.textContent = "Machine " + i;
+  machineSelect.appendChild(option);
+
+  const summaryOption = document.createElement("option");
+  summaryOption.value = String(i);
+  summaryOption.textContent = "Machine " + i;
+  machineSummaryFilter.appendChild(summaryOption);
+}
+
+// ================= DATE DEFAULT =================
+
+document.getElementById("reportDate").value =
+  new Date().toLocaleDateString("en-CA");
+
+// ================= WASHING DURATION =================
+
+function calculateDuration() {
+  const inTime = document.getElementById("inTime").value;
+  const outTime = document.getElementById("outTime").value;
+  const durationField = document.getElementById("duration");
+
+  if (!inTime || !outTime) {
+    durationField.value = "";
+    return;
+  }
+
+  const start = inTime.split(":").map(Number);
+  const end = outTime.split(":").map(Number);
+
+  let startMinutes = start[0] * 60 + start[1];
+  let endMinutes = end[0] * 60 + end[1];
+
+  if (endMinutes < startMinutes) {
+    endMinutes += 24 * 60;
+  }
+
+  const difference = endMinutes - startMinutes;
+
+  const hours = Math.floor(difference / 60);
+  const minutes = difference % 60;
+
+  durationField.value =
+    hours + " Hours " + minutes + " Minutes";
+}
+
+document.getElementById("inTime").addEventListener(
+  "change", calculateDuration
+);
+
+document.getElementById("outTime").addEventListener(
+  "change", calculateDuration
+);
+
+// ================= SAFE TEXT =================
+
+function safe(value) {
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  })[char]);
+}
+
+// ================= TIME TO MINUTES =================
+
+function timeToMinutes(value) {
+  if (typeof value !== "string" || !value.includes(":")) return 0;
+
+  const parts = value.split(":").map(Number);
+  return (parts[0] || 0) * 60 + (parts[1] || 0);
+}
+
+function getDurationMinutes(report) {
+  const start = timeToMinutes(report.inTime);
+  let end = timeToMinutes(report.outTime);
+
+  if (!report.inTime || !report.outTime) return 0;
+  if (end < start) end += 1440;
+
+  return end - start;
+}
+
+// ================= SAVE REPORT =================
+
+async function saveReport() {
+  const message = document.getElementById("saveMessage");
+  const button = document.getElementById("saveBtn");
+
+  if (!currentUser) {
+    message.textContent = "রিপোর্ট Save করতে Login করুন।";
+    return;
+  }
+
+  const report = {
+    factory: document.getElementById("factory").value,
+    date: document.getElementById("reportDate").value,
+    shift: document.getElementById("shift").value,
+    lineNo: document.getElementById("lineNo").value.trim(),
+    machineNo: document.getElementById("machineNo").value,
+    washType: document.getElementById("washType").value,
+    washingTime: Number(document.getElementById("washingTime").value),
+    quantity: Number(document.getElementById("quantity").value),
+    inTime: document.getElementById("inTime").value,
+    outTime: document.getElementById("outTime").value,
+    createdBy: currentUser.uid,
+    createdAt: firebase.firestore.FieldValue.serverTimestamp()
+  };
+
+  if (
+    !report.date ||
+    !report.lineNo ||
+    !report.machineNo ||
+    !report.inTime ||
+    !report.outTime ||
+    !Number.isInteger(report.washingTime) ||
+    report.washingTime < 0 ||
+    !Number.isInteger(report.quantity) ||
+    report.quantity < 1 ||
+    !Number.isInteger(Number(report.lineNo)) ||
+    Number(report.lineNo) < 1
+  ) {
+    message.textContent = "সব তথ্য সঠিকভাবে পূরণ করুন।";
+    return;
+  }
+
+  button.disabled = true;
+  message.textContent = "Saving report...";
+
+  try {
+    await db.collection("reports").add(report);
+
+    message.textContent = "Report Successfully Saved!";
+
+    document.getElementById("lineNo").value = "";
+    document.getElementById("machineNo").value = "";
+    document.getElementById("washingTime").value = "";
+    document.getElementById("quantity").value = "";
+    document.getElementById("inTime").value = "";
+    document.getElementById("outTime").value = "";
+    document.getElementById("duration").value = "";
+
+  } catch (error) {
+    console.error("Save Error:", error);
+    message.textContent = "Report Save হয়নি। Internet ও Firebase Rules পরীক্ষা করুন।";
+  }
+
+  finally {
+    button.disabled = !currentUser;
+  }
+}
+
+// ================= LOAD CLOUD REPORTS =================
+
+function loadReports() {
+  db.collection("reports").onSnapshot(snapshot => {
+    allReports = snapshot.docs.map(doc => ({
+      id: doc.id,
+      ...doc.data()
+    }));
+
+    allReports.sort((a, b) => {
+      const aTime = a.createdAt?.toMillis?.() || 0;
+      const bTime = b.createdAt?.toMillis?.() || 0;
+      return bTime - aTime;
+    });
+
+    renderAll();
+
+  }, error => {
+    console.error("Load Error:", error);
+    document.getElementById("reportDetails").innerHTML =
+      '<p class="empty">রিপোর্ট লোড করা যাচ্ছে না। Firebase Rules পরীক্ষা করুন।</p>';
+  });
+}
+
+// ================= FILTER REPORTS =================
+
+function getFilteredReports() {
+  const factory = document.getElementById("summaryFactory").value;
+  const date = document.getElementById("summaryDate").value;
+  const shift = document.getElementById("summaryShift").value;
+
+  return allReports.filter(report => {
+    return (
+      (factory === "All" || report.factory === factory) &&
+      (!date || report.date === date) &&
+      (shift === "All" || report.shift === shift)
+    );
+  });
+}
+
+// ================= START CLOUD LISTENER =================
+
+loadReports();
+</script>
+<script>
+// ================= RENDER ALL =================
+
+function renderAll() {
+  const reports = getFilteredReports();
+
+  const totalPcs = reports.reduce(
+    (sum, r) => sum + (Number(r.quantity) || 0), 0
+  );
+
+  const totalWashingTime = reports.reduce(
+    (sum, r) => sum + (Number(r.washingTime) || 0), 0
+  );
+
+  const machines = [...new Set(
+    reports.map(r => String(r.machineNo))
+  )];
+
+  document.getElementById("totalPcs").textContent = totalPcs;
+  document.getElementById("totalEntries").textContent = reports.length;
+  document.getElementById("totalMachines").textContent = machines.length;
+  document.getElementById("totalWashingTime").textContent = totalWashingTime;
+
+  const totalDuration = reports.reduce(
+    (sum, r) => sum + getDurationMinutes(r), 0
+  );
+
+  document.getElementById("totalDuration").textContent = totalDuration;
+
+  renderMachineSummary(reports);
+  renderReportDetails(reports);
+}
+
+// ================= MACHINE SUMMARY =================
+
+function renderMachineSummary(reports) {
+  const selectedMachine =
+    document.getElementById("machineSummaryFilter").value;
+
+  const selectedFactory =
+    document.getElementById("machineFactoryFilter").value;
+
+  let machineReports = reports.filter(r =>
+    selectedMachine === "All" ||
+    String(r.machineNo) === selectedMachine
+  );
+
+  machineReports = machineReports.filter(r =>
+    selectedFactory === "All" || r.factory === selectedFactory
+  );
+
+  const pcs = machineReports.reduce(
+    (sum, r) => sum + (Number(r.quantity) || 0), 0
+  );
+
+  const washingTime = machineReports.reduce(
+    (sum, r) => sum + (Number(r.washingTime) || 0), 0
+  );
+
+  document.getElementById("machineTotalPcs").textContent = pcs;
+  document.getElementById("machineTotalEntries").textContent =
+    machineReports.length;
+  document.getElementById("machineWashingTime").textContent = washingTime;
+
+  const container = document.getElementById("machineSummary");
+
+  if (!machineReports.length) {
+    container.innerHTML =
+      '<p class="empty">এই মেশিনের কোনো রিপোর্ট পাওয়া যায়নি।</p>';
+    return;
+  }
+
+  container.innerHTML = `
+    <table>
+      <thead>
+        <tr>
+          <th>Machine</th>
+          <th>Factory</th>
+          <th>Wash Type</th>
+          <th>Entries</th>
+          <th>Total Pcs</th>
+        </tr>
+      </thead>
+      <tbody>
+        ${machineReports.map(r => `
+          <tr>
+            <td>${safe(r.machineNo)}</td>
+            <td>${safe(r.factory)}</td>
+            <td>${safe(r.washType)}</td>
+            <td>1</td>
+            <td>${Number(r.quantity) || 0}</td>
+          </tr>
+        `).join("")}
+      </tbody>
+    </table>
+  `;
+}
+
+// ================= REPORT DETAILS =================
+
+function renderReportDetails(reports) {
+  const container = document.getElementById("reportDetails");
+
+  if (!reports.length) {
+    container.innerHTML =
+      '<p class="empty">No report available.</p>';
+    return;
+  }
+
+  container.innerHTML = `
+    <table>
+      <thead>
+        <tr>
+          <th>Date</th>
+          <th>Factory</th>
+          <th>Shift</th>
+          <th>Line</th>
+          <th>Machine</th>
+          <th>Wash Type</th>
+          <th>Washing Time</th>
+          <th>Quantity</th>
+          <th>In Time</th>
+          <th>Out Time</th>
+          <th>Duration</th>
+        </tr>
+      </thead>
+      <tbody>
+        ${reports.map(r => `
+          <tr>
+            <td>${safe(r.date)}</td>
+            <td>${safe(r.factory)}</td>
+            <td>${safe(r.shift)}</td>
+            <td>${safe(r.lineNo)}</td>
+            <td>${safe(r.machineNo)}</td>
+            <td>${safe(r.washType)}</td>
+            <td>${Number(r.washingTime) || 0} Min</td>
+            <td>${Number(r.quantity) || 0}</td>
+            <td>${safe(r.inTime)}</td>
+            <td>${safe(r.outTime)}</td>
+            <td>${getDurationMinutes(r)} Min</td>
+          </tr>
+        `).join("")}
+      </tbody>
+    </table>
+  `;
+}
+
+// ================= SUMMARY TEXT =================
+
+function makeSummaryText() {
+  const reports = getFilteredReports();
+
+  const total = reports.reduce(
+    (sum, r) => sum + (Number(r.quantity) || 0), 0
+  );
+
+  const lines = [
+    "BWL WASH REPORT",
+    "BRIGHT WASH LIMITED",
+    "-------------------------",
+    "Total Entries: " + reports.length,
+    "Total Pcs: " + total,
+    ""
+  ];
+
+  reports.forEach(r => {
+    lines.push(
+      "Factory: " + r.factory +
+      " | Date: " + r.date +
+      " | Shift: " + r.shift +
+      " | Machine: " + r.machineNo +
+      " | Line: " + r.lineNo +
+      " | Wash: " + r.washType +
+      " | Pcs: " + r.quantity
+    );
+  });
+
+  return lines.join("\n");
+}
+
+// ================= WHATSAPP SHARE =================
+
+function shareWhatsApp() {
+  const text = makeSummaryText();
+
+  if (!getFilteredReports().length) {
+    alert("Share করার মতো কোনো রিপোর্ট নেই।");
+    return;
+  }
+
+  const url =
+    "https://wa.me/?text=" + encodeURIComponent(text);
+
+  window.open(url, "_blank");
+}
+
+// ================= SAVE SUMMARY JPG =================
+
+function saveSummaryJPG() {
+  const reports = getFilteredReports();
+
+  if (!reports.length) {
+    alert("JPG তৈরি করার মতো কোনো রিপোর্ট নেই।");
+    return;
+  }
+
+  const canvas = document.createElement("canvas");
+  const ctx = canvas.getContext("2d");
+
+  const width = 1200;
+  const rowHeight = 42;
+  const headerHeight = 190;
+  const height = headerHeight + reports.length * rowHeight + 50;
+
+  canvas.width = width;
+  canvas.height = height;
+
+  ctx.fillStyle = "#ffffff";
+  ctx.fillRect(0, 0, width, height);
+
+  ctx.fillStyle = "#087f86";
+  ctx.fillRect(0, 0, width, 145);
+
+  ctx.fillStyle = "#ffffff";
+  ctx.font = "bold 38px Arial";
+  ctx.fillText("BWL WASH REPORT", 40, 55);
+
+  ctx.font = "22px Arial";
+  ctx.fillText("BRIGHT WASH LIMITED", 40, 95);
+
+  ctx.font = "18px Arial";
+  ctx.fillText("Total Reports: " + reports.length, 40, 130);
+
+  const columns = [
+    "Date", "Factory", "Shift", "Machine",
+    "Wash Type", "Quantity"
+  ];
+
+  const xPositions = [35, 210, 370, 510, 690, 970];
+
+  ctx.fillStyle = "#eafafa";
+  ctx.fillRect(20, 160, 1160, 40);
+
+  ctx.fillStyle = "#163b42";
+  ctx.font = "bold 18px Arial";
+
+  columns.forEach((col, i) => {
+    ctx.fillText(col, xPositions[i], 187);
+  });
+
+  ctx.font = "16px Arial";
+
+  reports.forEach((r, index) => {
+    const y = 230 + index * rowHeight;
+
+    ctx.fillStyle = index % 2 === 0 ? "#ffffff" : "#f0fafa";
+    ctx.fillRect(20, y - 25, 1160, rowHeight);
+
+    ctx.fillStyle = "#163b42";
+
+    const values = [
+      r.date,
+      r.factory,
+      r.shift,
+      "Machine " + r.machineNo,
+      r.washType,
+      String(r.quantity)
+    ];
+
+    values.forEach((value, i) => {
+      ctx.fillText(String(value || ""), xPositions[i], y);
+    });
+  });
+
+  const link = document.createElement("a");
+  link.download = "BWL-Wash-Report.jpg";
+  link.href = canvas.toDataURL("image/jpeg", 0.95);
+  link.click();
+}
+
+// ================= CLEAR THIS SHIFT =================
+
+async function clearThisShift() {
+  if (!currentUser) {
+    alert("Clear করতে Login করতে হবে।");
+    return;
+  }
+
+  const reports = getFilteredReports();
+
+  if (!reports.length) {
+    alert("Clear করার মতো কোনো রিপোর্ট নেই।");
+    return;
+  }
+
+  const factory = document.getElementById("summaryFactory").value;
+  const date = document.getElementById("summaryDate").value;
+  const shift = document.getElementById("summaryShift").value;
+
+  const confirmed = confirm(
+    "সতর্কতা!\n\nবর্তমান Filter অনুযায়ী " +
+    reports.length +
+    "টি রিপোর্ট স্থায়ীভাবে Delete হবে।\n\nআপনি কি নিশ্চিত?"
+  );
+
+  if (!confirmed) return;
+
+  try {
+    const batch = db.batch();
+
+    reports.forEach(report => {
+      batch.delete(db.collection("reports").doc(report.id));
+    });
+
+    await batch.commit();
+
+    alert("Selected reports deleted successfully!");
+
+  } catch (error) {
+    console.error("Delete Error:", error);
+    alert("Delete করা যায়নি। Firebase Rules পরীক্ষা করুন।");
+  }
+}
+
+// ================= INITIAL DISPLAY =================
+
+renderAll();
+
 </script>
 </body>
 </html>
 
-// Machine number 1–80
-const machineSelect = document.getElementById("machine");
-const machineFilter = document.getElementById("machineFilter");
 
-for (let i = 1; i <= 80; i++) {
-  machineSelect.add(new Option(i, i));
-  machineFilter.add(new Option("Machine " + i, i));
-}
 
-// Today's date
-const today = new Date().toLocaleDateString("en-CA");
-document.getElementById("date").value = today;
-document.getElementById("filterDate").value = today;
-
-// Calculate washing duration
-function calculateDuration() {
-  const start = document.getElementById("inTime").value;
-  const end = document.getElementById("outTime").value;
-  const output = document.getElementById("duration");
-
-  if (!start || !end) {
-    output.value = "";
-    return;
-  }
-
-  let a = start.split(":").map(Number);
-  let b = end.split(":").map(Number);
-  let minutes = (b[0] * 60 + b[1]) - (a[0] * 60 + a[1]);
-
-  if (minutes < 0) minutes += 1440;
-
-  output.value = Math.floor(minutes / 60) + " hr " +
-    (minutes % 60) + " min";
-}
-
-document.getElementById("inTime").addEventListener("change", calculateDuration);
-document.getElementById("outTime").addEventListener("change", calculateDuration);
-
-// Listen to cloud reports
-db.collection("reports").orderBy("createdAt", "desc")
-  .onSnapshot(snapshot => {
-    reports = snapshot.docs.map(doc => ({
-      id: doc.id,
-      ...doc.data()
-    }));
-    renderReports();
-    renderMachineSummary();
-  }, error => {
-    console.error(error);
-    alert("রিপোর্ট লোড হচ্ছে না: " + error.message);
-  });
-
-// Save report
-async function saveReport() {
-  if (!currentUser) return alert("রিপোর্ট যোগ করতে Login করুন");
-
-  const data = {
-    factory: document.getElementById("factory").value,
-    date: document.getElementById("date").value,
-    shift: document.getElementById("shift").value,
-    line: document.getElementById("line").value,
-    machine: document.getElementById("machine").value,
-    washType: document.getElementById("washType").value,
-    washingTime: document.getElementById("washingTime").value,
-    quantity: Number(document.getElementById("quantity").value),
-    inTime: document.getElementById("inTime").value,
-    outTime: document.getElementById("outTime").value,
-    duration: document.getElementById("duration").value,
-    createdAt: firebase.firestore.FieldValue.serverTimestamp(),
-    createdBy: currentUser.uid
-  };
-
-  if (!data.date || !data.line || !data.quantity || data.quantity < 1) {
-    return alert("Date, Line No এবং Quantity পূরণ করুন");
-  }
-
-  try {
-    await db.collection("reports").add(data);
-    alert("Report Saved Successfully");
-
-    document.getElementById("line").value = "";
-    document.getElementById("quantity").value = "";
-    document.getElementById("washingTime").value = "";
-    document.getElementById("inTime").value = "";
-    document.getElementById("outTime").value = "";
-    document.getElementById("duration").value = "";
-  } catch (error) {
-    alert("Save হয়নি: " + error.message);
-  }
-}
-
-// Filter reports
-function getFilteredReports() {
-  const factory = document.getElementById("filterFactory").value;
-  const date = document.getElementById("filterDate").value;
-  const shift = document.getElementById("filterShift").value;
-
-  return reports.filter(r =>
-    (factory === "ALL" || r.factory === factory) &&
-    (!date || r.date === date) &&
-    (shift === "ALL" || r.shift === shift)
-  );
-}
-
-// Main summary and details
-function renderReports() {
-  const list = getFilteredReports();
-  const total = list.reduce((sum, r) => sum + Number(r.quantity || 0), 0);
-  const machines = [...new Set(list.map(r => r.machine))];
-
-  document.getElementById("totalPcs").textContent = total;
-  document.getElementById("totalEntries").textContent = list.length;
-  document.getElementById("totalMachines").textContent = machines.length;
-
-  const box = document.getElementById("reportDetails");
-
-  if (!list.length) {
-    box.innerHTML = '<p class="empty">No report found</p>';
-    return;
-  }
-
-  box.innerHTML = list.map(r => `
-    <div class="item">
-      <b>${safe(r.factory)} · Line ${safe(r.line)} · Machine ${safe(r.machine)}</b><br>
-      Date: ${safe(r.date)} | Shift: ${safe(r.shift)}<br>
-      Wash: ${safe(r.washType)} | Quantity: <b>${Number(r.quantity || 0)} Pcs</b><br>
-      Washing Time: ${safe(r.washingTime || "-")}<br>
-      In: ${safe(r.inTime || "-")} | Out: ${safe(r.outTime || "-")}<br>
-      Duration: ${safe(r.duration || "-")}
-    </div>
-  `).join("");
-}
-
-// Machine-wise summary
-function renderMachineSummary() {
-  const selected = document.getElementById("machineFilter").value;
-  const list = getFilteredReports().filter(r =>
-    selected === "ALL" || String(r.machine) === selected
-  );
-
-  const box = document.getElementById("machineSummary");
-
-  if (selected === "ALL") {
-    box.textContent = "একটি Machine নির্বাচন করুন";
-    return;
-  }
-
-  if (!list.length) {
-    box.textContent = "এই Machine-এর কোনো রিপোর্ট নেই";
-    return;
-  }
-
-  const total = list.reduce((sum, r) => sum + Number(r.quantity || 0), 0);
-  box.innerHTML = `
-    <div class="stats">
-      <div class="stat"><b>${total}</b><small>Total Pcs</small></div>
-      <div class="stat"><b>${list.length}</b><small>Entries</small></div>
-      <div class="stat"><b>${selected}</b><small>Machine No</small></div>
-    </div>
-    ${list.map(r => `
-      <div class="item">
-        ${safe(r.date)} · ${safe(r.shift)}<br>
-        ${safe(r.factory)} · Line ${safe(r.line)}<br>
-        ${safe(r.washType)} · ${Number(r.quantity || 0)} Pcs<br>
-        Washing Time: ${safe(r.washingTime || "-")}<br>
-        In: ${safe(r.inTime || "-")} | Out: ${safe(r.outTime || "-")}<br>
-        Duration: ${safe(r.duration || "-")}
-      </div>
-    `).join("")}
-  `;
-}
-
-// Safe display of text
-function safe(value) {
-  return String(value ?? "").replace(/[&<>"']/g, c => ({
-    "&": "&amp;", "<": "&lt;", ">": "&gt;",
-    '"': "&quot;", "'": "&#39;"
-  })[c]);
-}
-
-// Clear selected shift
-async function clearShift() {
-  if (!currentUser) return alert("Clear করতে Login করুন");
-
-  const list = getFilteredReports();
-  if (!list.length) return alert("কোনো রিপোর্ট নেই");
-
-  if (!confirm("এই Filter-এর সব রিপোর্ট মুছে ফেলবেন?")) return;
-
-  try {
-    const batch = db.batch();
-    list.forEach(r => {
-      batch.delete(db.collection("reports").doc(r.id));
-    });
-    await batch.commit();
-    alert("Selected reports cleared");
-  } catch (error) {
-    alert("মুছতে সমস্যা: " + error.message);
-  }
-}
-
-// WhatsApp sharing
-function shareWhatsApp() {
-  const list = getFilteredReports();
-  const total = list.reduce((s, r) => s + Number(r.quantity || 0), 0);
-
-  const message = [
-    "BWL Wash Report",
-    "Factory: " + document.getElementById("filterFactory").value,
-    "Date: " + document.getElementById("filterDate").value,
-    "Shift: " + document.getElementById("filterShift").value,
-    "Total Entries: " + list.length,
-    "Total Pcs: " + total,
-    "",
-    ...list.map(r =>
-      "Machine " + r.machine + " | Line " + r.line +
-      " | " + r.washType + " | " + r.quantity + " Pcs"
-    )
-  ].join("\n");
-
-  window.open("https://wa.me/?text=" + encodeURIComponent(message), "_blank");
-}
-
-// Save summary as JPG
-function downloadJPG() {
-  const list = getFilteredReports();
-  const total = list.reduce((s, r) => s + Number(r.quantity || 0), 0);
-
-  const canvas = document.createElement("canvas");
-  canvas.width = 1000;
-  canvas.height = 500 + list.length * 90;
-  const ctx = canvas.getContext("2d");
-
-  ctx.fillStyle = "#eafafa";
-  ctx.fillRect(0, 0, canvas.width, canvas.height);
-  ctx.fillStyle = "#087f86";
-  ctx.font = "bold 36px Arial";
-  ctx.fillText("BWL Wash Report", 40, 60);
-
-  ctx.fillStyle = "#163b42";
-  ctx.font = "24px Arial";
-  ctx.fillText("Total Pcs: " + total + " | Entries: " + list.length, 40, 115);
-
-  let y = 180;
-  list.forEach(r => {
-    ctx.font = "20px Arial";
-    ctx.fillText(
-      "Machine " + r.machine + " | Line " + r.line +
-      " | " + r.washType + " | " + r.quantity + " Pcs",
-      40, y
-    );
-    ctx.font = "16px Arial";
-    ctx.fillText(
-      "Date: " + r.date + " | " + r.shift +
-      " | Washing: " + (r.washingTime || "-") +
-      " | Duration: " + (r.duration || "-"),
-      40, y + 30
-    );
-    y += 90;
-  });
-
-  const link = document.createElement("a");
-  link.download = "BWL-Wash-Report.jpg";
-  link.href = canvas.toDataURL("image/jpeg", 0.92);
-  link.click();
-}
-
-// Machine number 1–80
-const machineSelect = document.getElementById("machine");
-const machineFilter = document.getElementById("machineFilter");
-
-for (let i = 1; i <= 80; i++) {
-  machineSelect.add(new Option(i, i));
-  machineFilter.add(new Option("Machine " + i, i));
-}
-
-// Today's date
-const today = new Date().toLocaleDateString("en-CA");
-document.getElementById("date").value = today;
-document.getElementById("filterDate").value = today;
-
-// Calculate washing duration
-function calculateDuration() {
-  const start = document.getElementById("inTime").value;
-  const end = document.getElementById("outTime").value;
-  const output = document.getElementById("duration");
-
-  if (!start || !end) {
-    output.value = "";
-    return;
-  }
-
-  let a = start.split(":").map(Number);
-  let b = end.split(":").map(Number);
-  let minutes = (b[0] * 60 + b[1]) - (a[0] * 60 + a[1]);
-
-  if (minutes < 0) minutes += 1440;
-
-  output.value = Math.floor(minutes / 60) + " hr " +
-    (minutes % 60) + " min";
-}
-
-document.getElementById("inTime").addEventListener("change", calculateDuration);
-document.getElementById("outTime").addEventListener("change", calculateDuration);
-
-// Listen to cloud reports
-db.collection("reports").orderBy("createdAt", "desc")
-  .onSnapshot(snapshot => {
-    reports = snapshot.docs.map(doc => ({
-      id: doc.id,
-      ...doc.data()
-    }));
-    renderReports();
-    renderMachineSummary();
-  }, error => {
-    console.error(error);
-    alert("রিপোর্ট লোড হচ্ছে না: " + error.message);
-  });
-
-// Save report
-async function saveReport() {
-  if (!currentUser) return alert("রিপোর্ট যোগ করতে Login করুন");
-
-  const data = {
-    factory: document.getElementById("factory").value,
-    date: document.getElementById("date").value,
-    shift: document.getElementById("shift").value,
-    line: document.getElementById("line").value,
-    machine: document.getElementById("machine").value,
-    washType: document.getElementById("washType").value,
-    washingTime: document.getElementById("washingTime").value,
-    quantity: Number(document.getElementById("quantity").value),
-    inTime: document.getElementById("inTime").value,
-    outTime: document.getElementById("outTime").value,
-    duration: document.getElementById("duration").value,
-    createdAt: firebase.firestore.FieldValue.serverTimestamp(),
-    createdBy: currentUser.uid
-  };
-
-  if (!data.date || !data.line || !data.quantity || data.quantity < 1) {
-    return alert("Date, Line No এবং Quantity পূরণ করুন");
-  }
-
-  try {
-    await db.collection("reports").add(data);
-    alert("Report Saved Successfully");
-
-    document.getElementById("line").value = "";
-    document.getElementById("quantity").value = "";
-    document.getElementById("washingTime").value = "";
-    document.getElementById("inTime").value = "";
-    document.getElementById("outTime").value = "";
-    document.getElementById("duration").value = "";
-  } catch (error) {
-    alert("Save হয়নি: " + error.message);
-  }
-}
-
-// Filter reports
-function getFilteredReports() {
-  const factory = document.getElementById("filterFactory").value;
-  const date = document.getElementById("filterDate").value;
-  const shift = document.getElementById("filterShift").value;
-
-  return reports.filter(r =>
-    (factory === "ALL" || r.factory === factory) &&
-    (!date || r.date === date) &&
-    (shift === "ALL" || r.shift === shift)
-  );
-}
-
-// Main summary and details
-function renderReports() {
-  const list = getFilteredReports();
-  const total = list.reduce((sum, r) => sum + Number(r.quantity || 0), 0);
-  const machines = [...new Set(list.map(r => r.machine))];
-
-  document.getElementById("totalPcs").textContent = total;
-  document.getElementById("totalEntries").textContent = list.length;
-  document.getElementById("totalMachines").textContent = machines.length;
-
-  const box = document.getElementById("reportDetails");
-
-  if (!list.length) {
-    box.innerHTML = '<p class="empty">No report found</p>';
-    return;
-  }
-
-  box.innerHTML = list.map(r => `
-    <div class="item">
-      <b>${safe(r.factory)} · Line ${safe(r.line)} · Machine ${safe(r.machine)}</b><br>
-      Date: ${safe(r.date)} | Shift: ${safe(r.shift)}<br>
-      Wash: ${safe(r.washType)} | Quantity: <b>${Number(r.quantity || 0)} Pcs</b><br>
-      Washing Time: ${safe(r.washingTime || "-")}<br>
-      In: ${safe(r.inTime || "-")} | Out: ${safe(r.outTime || "-")}<br>
-      Duration: ${safe(r.duration || "-")}
-    </div>
-  `).join("");
-}
-
-// Machine-wise summary
-function renderMachineSummary() {
-  const selected = document.getElementById("machineFilter").value;
-  const list = getFilteredReports().filter(r =>
-    selected === "ALL" || String(r.machine) === selected
-  );
-
-  const box = document.getElementById("machineSummary");
-
-  if (selected === "ALL") {
-    box.textContent = "একটি Machine নির্বাচন করুন";
-    return;
-  }
-
-  if (!list.length) {
-    box.textContent = "এই Machine-এর কোনো রিপোর্ট নেই";
-    return;
-  }
-
-  const total = list.reduce((sum, r) => sum + Number(r.quantity || 0), 0);
-  box.innerHTML = `
-    <div class="stats">
-      <div class="stat"><b>${total}</b><small>Total Pcs</small></div>
-      <div class="stat"><b>${list.length}</b><small>Entries</small></div>
-      <div class="stat"><b>${selected}</b><small>Machine No</small></div>
-    </div>
-    ${list.map(r => `
-      <div class="item">
-        ${safe(r.date)} · ${safe(r.shift)}<br>
-        ${safe(r.factory)} · Line ${safe(r.line)}<br>
-        ${safe(r.washType)} · ${Number(r.quantity || 0)} Pcs<br>
-        Washing Time: ${safe(r.washingTime || "-")}<br>
-        In: ${safe(r.inTime || "-")} | Out: ${safe(r.outTime || "-")}<br>
-        Duration: ${safe(r.duration || "-")}
-      </div>
-    `).join("")}
-  `;
-}
-
-// Safe display of text
-function safe(value) {
-  return String(value ?? "").replace(/[&<>"']/g, c => ({
-    "&": "&amp;", "<": "&lt;", ">": "&gt;",
-    '"': "&quot;", "'": "&#39;"
-  })[c]);
-}
-
-// Clear selected shift
-async function clearShift() {
-  if (!currentUser) return alert("Clear করতে Login করুন");
-
-  const list = getFilteredReports();
-  if (!list.length) return alert("কোনো রিপোর্ট নেই");
-
-  if (!confirm("এই Filter-এর সব রিপোর্ট মুছে ফেলবেন?")) return;
-
-  try {
-    const batch = db.batch();
-    list.forEach(r => {
-      batch.delete(db.collection("reports").doc(r.id));
-    });
-    await batch.commit();
-    alert("Selected reports cleared");
-  } catch (error) {
-    alert("মুছতে সমস্যা: " + error.message);
-  }
-}
-
-// WhatsApp sharing
-function shareWhatsApp() {
-  const list = getFilteredReports();
-  const total = list.reduce((s, r) => s + Number(r.quantity || 0), 0);
-
-  const message = [
-    "BWL Wash Report",
-    "Factory: " + document.getElementById("filterFactory").value,
-    "Date: " + document.getElementById("filterDate").value,
-    "Shift: " + document.getElementById("filterShift").value,
-    "Total Entries: " + list.length,
-    "Total Pcs: " + total,
-    "",
-    ...list.map(r =>
-      "Machine " + r.machine + " | Line " + r.line +
-      " | " + r.washType + " | " + r.quantity + " Pcs"
-    )
-  ].join("\n");
-
-  window.open("https://wa.me/?text=" + encodeURIComponent(message), "_blank");
-}
-
-// Save summary as JPG
-function downloadJPG() {
-  const list = getFilteredReports();
-  const total = list.reduce((s, r) => s + Number(r.quantity || 0), 0);
-
-  const canvas = document.createElement("canvas");
-  canvas.width = 1000;
-  canvas.height = 500 + list.length * 90;
-  const ctx = canvas.getContext("2d");
-
-  ctx.fillStyle = "#eafafa";
-  ctx.fillRect(0, 0, canvas.width, canvas.height);
-  ctx.fillStyle = "#087f86";
-  ctx.font = "bold 36px Arial";
-  ctx.fillText("BWL Wash Report", 40, 60);
-
-  ctx.fillStyle = "#163b42";
-  ctx.font = "24px Arial";
-  ctx.fillText("Total Pcs: " + total + " | Entries: " + list.length, 40, 115);
-
-  let y = 180;
-  list.forEach(r => {
-    ctx.font = "20px Arial";
-    ctx.fillText(
-      "Machine " + r.machine + " | Line " + r.line +
-      " | " + r.washType + " | " + r.quantity + " Pcs",
-      40, y
-    );
-    ctx.font = "16px Arial";
-    ctx.fillText(
-      "Date: " + r.date + " | " + r.shift +
-      " | Washing: " + (r.washingTime || "-") +
-      " | Duration: " + (r.duration || "-"),
-      40, y + 30
-    );
-    y += 90;
-  });
-
-  const link = document.createElement("a");
-  link.download = "BWL-Wash-Report.jpg";
-  link.href = canvas.toDataURL("image/jpeg", 0.92);
-  link.click();
-}
-
-// Machine number 1–80
-const machineSelect = document.getElementById("machine");
-const machineFilter = document.getElementById("machineFilter");
-
-for (let i = 1; i <= 80; i++) {
-  machineSelect.add(new Option(i, i));
-  machineFilter.add(new Option("Machine " + i, i));
-}
-
-// Today's date
-const today = new Date().toLocaleDateString("en-CA");
-document.getElementById("date").value = today;
-document.getElementById("filterDate").value = today;
-
-// Calculate washing duration
-function calculateDuration() {
-  const start = document.getElementById("inTime").value;
-  const end = document.getElementById("outTime").value;
-  const output = document.getElementById("duration");
-
-  if (!start || !end) {
-    output.value = "";
-    return;
-  }
-
-  let a = start.split(":").map(Number);
-  let b = end.split(":").map(Number);
-  let minutes = (b[0] * 60 + b[1]) - (a[0] * 60 + a[1]);
-
-  if (minutes < 0) minutes += 1440;
-
-  output.value = Math.floor(minutes / 60) + " hr " +
-    (minutes % 60) + " min";
-}
-
-document.getElementById("inTime").addEventListener("change", calculateDuration);
-document.getElementById("outTime").addEventListener("change", calculateDuration);
-
-// Listen to cloud reports
-db.collection("reports").orderBy("createdAt", "desc")
-  .onSnapshot(snapshot => {
-    reports = snapshot.docs.map(doc => ({
-      id: doc.id,
-      ...doc.data()
-    }));
-    renderReports();
-    renderMachineSummary();
-  }, error => {
-    console.error(error);
-    alert("রিপোর্ট লোড হচ্ছে না: " + error.message);
-  });
-
-// Save report
-async function saveReport() {
-  if (!currentUser) return alert("রিপোর্ট যোগ করতে Login করুন");
-
-  const data = {
-    factory: document.getElementById("factory").value,
-    date: document.getElementById("date").value,
-    shift: document.getElementById("shift").value,
-    line: document.getElementById("line").value,
-    machine: document.getElementById("machine").value,
-    washType: document.getElementById("washType").value,
-    washingTime: document.getElementById("washingTime").value,
-    quantity: Number(document.getElementById("quantity").value),
-    inTime: document.getElementById("inTime").value,
-    outTime: document.getElementById("outTime").value,
-    duration: document.getElementById("duration").value,
-    createdAt: firebase.firestore.FieldValue.serverTimestamp(),
-    createdBy: currentUser.uid
-  };
-
-  if (!data.date || !data.line || !data.quantity || data.quantity < 1) {
-    return alert("Date, Line No এবং Quantity পূরণ করুন");
-  }
-
-  try {
-    await db.collection("reports").add(data);
-    alert("Report Saved Successfully");
-
-    document.getElementById("line").value = "";
-    document.getElementById("quantity").value = "";
-    document.getElementById("washingTime").value = "";
-    document.getElementById("inTime").value = "";
-    document.getElementById("outTime").value = "";
-    document.getElementById("duration").value = "";
-  } catch (error) {
-    alert("Save হয়নি: " + error.message);
-  }
-}
-
-// Filter reports
-function getFilteredReports() {
-  const factory = document.getElementById("filterFactory").value;
-  const date = document.getElementById("filterDate").value;
-  const shift = document.getElementById("filterShift").value;
-
-  return reports.filter(r =>
-    (factory === "ALL" || r.factory === factory) &&
-    (!date || r.date === date) &&
-    (shift === "ALL" || r.shift === shift)
-  );
-}
-
-// Main summary and details
-function renderReports() {
-  const list = getFilteredReports();
-  const total = list.reduce((sum, r) => sum + Number(r.quantity || 0), 0);
-  const machines = [...new Set(list.map(r => r.machine))];
-
-  document.getElementById("totalPcs").textContent = total;
-  document.getElementById("totalEntries").textContent = list.length;
-  document.getElementById("totalMachines").textContent = machines.length;
-
-  const box = document.getElementById("reportDetails");
-
-  if (!list.length) {
-    box.innerHTML = '<p class="empty">No report found</p>';
-    return;
-  }
-
-  box.innerHTML = list.map(r => `
-    <div class="item">
-      <b>${safe(r.factory)} · Line ${safe(r.line)} · Machine ${safe(r.machine)}</b><br>
-      Date: ${safe(r.date)} | Shift: ${safe(r.shift)}<br>
-      Wash: ${safe(r.washType)} | Quantity: <b>${Number(r.quantity || 0)} Pcs</b><br>
-      Washing Time: ${safe(r.washingTime || "-")}<br>
-      In: ${safe(r.inTime || "-")} | Out: ${safe(r.outTime || "-")}<br>
-      Duration: ${safe(r.duration || "-")}
-    </div>
-  `).join("");
-}
-
-// Machine-wise summary
-function renderMachineSummary() {
-  const selected = document.getElementById("machineFilter").value;
-  const list = getFilteredReports().filter(r =>
-    selected === "ALL" || String(r.machine) === selected
-  );
-
-  const box = document.getElementById("machineSummary");
-
-  if (selected === "ALL") {
-    box.textContent = "একটি Machine নির্বাচন করুন";
-    return;
-  }
-
-  if (!list.length) {
-    box.textContent = "এই Machine-এর কোনো রিপোর্ট নেই";
-    return;
-  }
-
-  const total = list.reduce((sum, r) => sum + Number(r.quantity || 0), 0);
-  box.innerHTML = `
-    <div class="stats">
-      <div class="stat"><b>${total}</b><small>Total Pcs</small></div>
-      <div class="stat"><b>${list.length}</b><small>Entries</small></div>
-      <div class="stat"><b>${selected}</b><small>Machine No</small></div>
-    </div>
-    ${list.map(r => `
-      <div class="item">
-        ${safe(r.date)} · ${safe(r.shift)}<br>
-        ${safe(r.factory)} · Line ${safe(r.line)}<br>
-        ${safe(r.washType)} · ${Number(r.quantity || 0)} Pcs<br>
-        Washing Time: ${safe(r.washingTime || "-")}<br>
-        In: ${safe(r.inTime || "-")} | Out: ${safe(r.outTime || "-")}<br>
-        Duration: ${safe(r.duration || "-")}
-      </div>
-    `).join("")}
-  `;
-}
-
-// Safe display of text
-function safe(value) {
-  return String(value ?? "").replace(/[&<>"']/g, c => ({
-    "&": "&amp;", "<": "&lt;", ">": "&gt;",
-    '"': "&quot;", "'": "&#39;"
-  })[c]);
-}
-
-// Clear selected shift
-async function clearShift() {
-  if (!currentUser) return alert("Clear করতে Login করুন");
-
-  const list = getFilteredReports();
-  if (!list.length) return alert("কোনো রিপোর্ট নেই");
-
-  if (!confirm("এই Filter-এর সব রিপোর্ট মুছে ফেলবেন?")) return;
-
-  try {
-    const batch = db.batch();
-    list.forEach(r => {
-      batch.delete(db.collection("reports").doc(r.id));
-    });
-    await batch.commit();
-    alert("Selected reports cleared");
-  } catch (error) {
-    alert("মুছতে সমস্যা: " + error.message);
-  }
-}
-
-// WhatsApp sharing
-function shareWhatsApp() {
-  const list = getFilteredReports();
-  const total = list.reduce((s, r) => s + Number(r.quantity || 0), 0);
-
-  const message = [
-    "BWL Wash Report",
-    "Factory: " + document.getElementById("filterFactory").value,
-    "Date: " + document.getElementById("filterDate").value,
-    "Shift: " + document.getElementById("filterShift").value,
-    "Total Entries: " + list.length,
-    "Total Pcs: " + total,
-    "",
-    ...list.map(r =>
-      "Machine " + r.machine + " | Line " + r.line +
-      " | " + r.washType + " | " + r.quantity + " Pcs"
-    )
-  ].join("\n");
-
-  window.open("https://wa.me/?text=" + encodeURIComponent(message), "_blank");
-}
-
-// Save summary as JPG
-function downloadJPG() {
-  const list = getFilteredReports();
-  const total = list.reduce((s, r) => s + Number(r.quantity || 0), 0);
-
-  const canvas = document.createElement("canvas");
-  canvas.width = 1000;
-  canvas.height = 500 + list.length * 90;
-  const ctx = canvas.getContext("2d");
-
-  ctx.fillStyle = "#eafafa";
-  ctx.fillRect(0, 0, canvas.width, canvas.height);
-  ctx.fillStyle = "#087f86";
-  ctx.font = "bold 36px Arial";
-  ctx.fillText("BWL Wash Report", 40, 60);
-
-  ctx.fillStyle = "#163b42";
-  ctx.font = "24px Arial";
-  ctx.fillText("Total Pcs: " + total + " | Entries: " + list.length, 40, 115);
-
-  let y = 180;
-  list.forEach(r => {
-    ctx.font = "20px Arial";
-    ctx.fillText(
-      "Machine " + r.machine + " | Line " + r.line +
-      " | " + r.washType + " | " + r.quantity + " Pcs",
-      40, y
-    );
-    ctx.font = "16px Arial";
-    ctx.fillText(
-      "Date: " + r.date + " | " + r.shift +
-      " | Washing: " + (r.washingTime || "-") +
-      " | Duration: " + (r.duration || "-"),
-      40, y + 30
-    );
-    y += 90;
-  });
-
-  const link = document.createElement("a");
-  link.download = "BWL-Wash-Report.jpg";
-  link.href = canvas.toDataURL("image/jpeg", 0.92);
-  link.click();
-}
