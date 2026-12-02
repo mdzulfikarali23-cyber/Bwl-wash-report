@@ -1,0 +1,16 @@
+{
+  "name": "ha-meem-bwl-rewash-report",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Offline Ha-Meem BWL Re-Wash Report Android app",
+  "scripts": {
+    "build": "echo Static web app ready"
+  },
+  "dependencies": {
+    "@capacitor/android": "^7.4.3",
+    "@capacitor/core": "^7.4.3"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^7.4.3"
+  }
+}
