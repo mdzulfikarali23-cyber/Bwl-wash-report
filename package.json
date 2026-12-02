@@ -1,16 +1,11 @@
-
 {
-  "name": "bwl-wash-report",
+  "name": "ha-meem-bwl-rewash-report",
   "version": "1.0.0",
   "private": true,
-  "scripts": {
-    "build": "echo Static web app ready"
-  },
+  "scripts": { "build": "echo Ha-Meem BWL Re-Wash Report ready" },
   "dependencies": {
     "@capacitor/android": "^7.4.3",
     "@capacitor/core": "^7.4.3"
   },
-  "devDependencies": {
-    "@capacitor/cli": "^7.4.3"
-  }
+  "devDependencies": { "@capacitor/cli": "^7.4.3" }
 }
