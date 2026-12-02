@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#08a6a6">
+<title>BWL Wash Report</title>
+<style>
+:root{--aqua:#08a6a6;--deep:#087f86;--bg:#eafafa;--ink:#163b42}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,"Noto Sans Bengali",sans-serif}
+header{background:linear-gradient(135deg,#08a6a6,#087f86);color:white;padding:22px 16px 25px;border-radius:0 0 24px 24px}
+header h1{font-size:24px;margin:0 0 5px}header p{margin:0;opacity:.9}
+main{max-width:760px;margin:16px auto;padding:0 12px 32px}
+.card{background:#fff;border-radius:16px;padding:16px;margin:12px 0;box-shadow:0 3px 14px #0b77771a}
+h2{font-size:18px;margin:0 0 14px;color:var(--deep)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+label{display:block;font-size:14px;font-weight:700;margin-bottom:6px}
+input,select{width:100%;padding:12px;border:1px solid #b8dada;border-radius:10px;font-size:16px;background:white;color:var(--ink)}
+.full{grid-column:1/-1}
+button{border:0;border-radius:11px;padding:12px 15px;font-weight:700;font-size:15px;cursor:pointer}
+.primary{background:var(--aqua);color:white;width:100%;font-size:19px;padding:17px;margin-top:14px}
+.secondary{background:#e0f5f4;color:#075e63}
+.danger{background:#ffe8e8;color:#a22}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.stat{background:#e8fafa;border-radius:12px;padding:12px;text-align:center}
+.stat b{display:block;font-size:22px;color:var(--deep)}
+.stat small{font-size:12px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:10px 7px;border-bottom:1px solid #e2eeee}
+th{color:#087f86;background:#f1fbfb}
+.tablewrap{overflow:auto}
+.empty{color:#68888b;text-align:center;padding:18px}
+.item{border:1px solid #d9eeee;border-radius:10px;padding:10px;margin:8px 0}
+.item strong{color:var(--deep)}
+footer{text-align:center;color:#638589;font-size:12px;padding:18px}
+@media(max-width:430px){.grid{grid-template-columns:1fr 1fr}.stats{grid-template-columns:repeat(3,1fr)}.stat b{font-size:18px}}
+</style>
+</head>
+<body>
+<header><h1>BWL Wash Report</h1><p>Bright Wash Limited · Wash Production Report</p></header>
+<main>
+<section class="card">
+<h2>নতুন রিপোর্ট</h2>
+<div class="grid">
+<div><label for="factory">Factory</label><select id="factory"><option>BWL-01</option><option>BWL-02</option></select></div>
+<div><label for="date">Date</label><input id="date" type="date"></div>
+<div><label for="shift">Shift</label><select id="shift"><option>Day</option><option>Night</option></select></div>
+<div><label for="machine">Machine No.</label><select id="machine"></select></div>
+<div><label for="wash">Washing Type</label><select id="wash"><option>Re-Wash</option><option>Rinse-Wash</option><option>Water-Wash</option></select></div>
+<div><label for="time">Washing Time</label><input id="time" type="time"></div>
+<div class="full"><label for="qty">Quantity (Pcs)</label><input id="qty" type="number" min="1" step="1" placeholder="গার্মেন্টসের পরিমাণ"></div>
+</div>
+<button class="primary" id="submit">＋ Submit Report</button>
+</section>
+<section class="card">
+<h2>Shift Summary</h2>
+<div class="stats">
+<div class="stat"><b id="totalQty">0</b><small>Total Pcs</small></div>
+<div class="stat"><b id="totalEntries">0</b><small>Total Entries</small></div>
+<div class="stat"><b id="machineCount">0</b><small>Machines Used</small></div>
+</div>
+<div class="actions" style="margin-top:14px">
+<button class="secondary" id="jpg">Save Summary JPG</button>
+<button class="secondary" id="share">Share WhatsApp</button>
+<button class="danger" id="clear">Clear This Shift</button>
+</div>
+</section>
+<section class="card" id="summaryCard">
+<h2>Machine-wise Summary</h2>
+<div class="tablewrap"><table><thead><tr><th>Machine No.</th><th>Washing Type</th><th>Washing Time</th><th>Entries</th><th>Quantity</th></tr></thead><tbody id="machineRows"><tr><td colspan="5" class="empty">এখনো কোনো রিপোর্ট যোগ করা হয়নি</td></tr></tbody></table></div>
+</section>
+<section class="card">
+<h2>Report Details</h2><div id="details" class="empty">কোনো রিপোর্ট নেই</div>
+</section>
+<footer>BWL Wash Report · Data stays in this browser on this device</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const machine=$("machine");
+for(let i=1;i<=80;i++){const o=document.createElement("option");o.value=i;o.textContent="Machine "+i;machine.appendChild(o)}
+$("date").value=new Date().toISOString().slice(0,10);
+let reports=[];
+const key="bwl-wash-report-v1";
+try{reports=JSON.parse(localStorage.getItem(key)||"[]")}catch(e){reports=[]}
+function current(){return reports.filter(r=>r.factory===$("factory").value&&r.date===$("date").value&&r.shift===$("shift").value)}
+function save(){localStorage.setItem(key,JSON.stringify(reports));render()}
+function render(){
+ const data=current(), total=data.reduce((s,r)=>s+r.qty,0), used=new Set(data.map(r=>r.machine));
+ $("totalQty").textContent=total.toLocaleString();$("totalEntries").textContent=data.length;$("machineCount").textContent=used.size;
+ const groups={};data.forEach(r=>{const k=r.machine+"|"+r.wash+"|"+r.time;groups[k]=(groups[k]||0)+r.qty});
+ const rows=Object.entries(groups).map(([k,q])=>{const [m,w,t]=k;return `<tr><td>${m}</td><td>${w}</td><td>${t||"—"}</td><td>${data.filter(r=>r.machine==m&&r.wash==w&&r.time==t).length}</td><td>${q.toLocaleString()}</td></tr>`}).join("");
+ $("machineRows").innerHTML=rows||'<tr><td colspan="5" class="empty">এখনো কোনো রিপোর্ট যোগ করা হয়নি</td></tr>';
+ $("details").innerHTML=data.length?data.slice().reverse().map(r=>`<div class="item"><strong>Machine ${r.machine}</strong> · ${r.wash}<br>${r.qty.toLocaleString()} Pcs · Washing Time: ${r.time||"—"}<br><small>${r.factory} · ${r.date} · ${r.shift}</small></div>`).join(""):'কোনো রিপোর্ট নেই';
+}
+$("submit").onclick=()=>{
+ const qty=Number($("qty").value);if(!Number.isInteger(qty)||qty<1){alert("সঠিক Quantity লিখুন");$("qty").focus();return}
+ reports.push({id:Date.now(),factory:$("factory").value,date:$("date").value,shift:$("shift").value,machine:$("machine").value,wash:$("wash").value,time:$("time").value,qty});
+ $("qty").value="";save();alert("Report added successfully");
+};
+["factory","date","shift"].forEach(id=>$(id).addEventListener("change",render));
+$("clear").onclick=()=>{if(confirm("এই Factory, Date ও Shift-এর সব রিপোর্ট মুছে ফেলবেন?")){const d=current();const ids=new Set(d.map(r=>r.id));reports=reports.filter(r=>!ids.has(r.id));save()}};
+function summaryText(){const d=current();let s=`BWL Wash Report\nFactory: ${$("factory").value}\nDate: ${$("date").value}\nShift: ${$("shift").value}\nTotal Pcs: ${d.reduce((a,r)=>a+r.qty,0)}\nEntries: ${d.length}\n\nMachine-wise Summary\n`;const g={};d.forEach(r=>{const k=`Machine ${r.machine} | ${r.wash} | ${r.time||"No time"}`;g[k]=(g[k]||0)+r.qty});Object.entries(g).forEach(([k,v])=>s+=`${k}: ${v} pcs\n`);return s}
+$("share").onclick=()=>{const text=summaryText();const url="https://wa.me/?text="+encodeURIComponent(text);window.open(url,"_blank")};
+$("jpg").onclick=()=>{
+ const d=current();if(!d.length){alert("প্রথমে রিপোর্ট যোগ করুন");return}
+ const lines=Object.entries(d.reduce((a,r)=>{const k=`Machine ${r.machine} · ${r.wash} · ${r.time||"—"}`;a[k]=(a[k]||0)+r.qty;return a},{}));
+ const canvas=document.createElement("canvas"),ctx=canvas.getContext("2d");canvas.width=1000;canvas.height=260+lines.length*55;
+ ctx.fillStyle="#eafafa";ctx.fillRect(0,0,1000,canvas.height);ctx.fillStyle="#087f86";ctx.font="bold 38px Arial";ctx.fillText("BWL Wash Report",45,60);
+ ctx.fillStyle="#163b42";ctx.font="24px Arial";ctx.fillText(`${$("factory").value}   ${$("date").value}   ${$("shift").value}`,45,110);
+ ctx.fillText(`Total Pcs: ${d.reduce((a,r)=>a+r.qty,0)}     Entries: ${d.length}`,45,160);
+ ctx.fillStyle="#087f86";ctx.font="bold 25px Arial";ctx.fillText("Machine-wise Summary",45,215);
+ ctx.fillStyle="#163b42";ctx.font="21px Arial";lines.forEach(([k,v],i)=>ctx.fillText(`${k}  —  ${v} pcs`,45,260+i*55));
+ const a=document.createElement("a");a.download="BWL-Wash-Report.jpg";a.href=canvas.toDataURL("image/jpeg",.92);a.click();
+};
+render();
+</script>
+</body>
+</html>
