@@ -1,7 +1,6 @@
-
 {
-  "appId": "com.brightwash.bwlwashreport",
-  "appName": "BWL Wash Report",
-  "webDir": ".",
+  "appId": "com.hameem.bwl.rewashreport",
+  "appName": "Ha-Meem BWL Re-Wash Report",
+  "webDir": "www",
   "bundledWebRuntime": false
 }
