@@ -1,50 +1,37 @@
-
-name: Build BWL Wash Report APK
+name: Build Ha-Meem BWL Re-Wash Report APK
 
 on:
   workflow_dispatch:
   push:
     branches:
-      - bright-wash-limited
+      - ha-meem-rewash-report
 
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-
-      - name: Setup Node
-        uses: actions/setup-node@v4
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
         with:
           node-version: 20
-
-      - name: Setup Java
-        uses: actions/setup-java@v4
+      - uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: 21
-
-      - name: Install packages
+      - name: Install dependencies
         run: npm install
-
       - name: Prepare web assets
         run: |
           mkdir -p www
           cp index.html www/index.html
-          sed -i 's/"webDir": "."/"webDir": "www"/' capacitor.config.json
-
-      - name: Add Android
+      - name: Add Android platform
         run: npx cap add android
-
       - name: Sync Android
         run: npx cap sync android
-
-      - name: Build APK
+      - name: Build debug APK
         run: cd android && chmod +x gradlew && ./gradlew assembleDebug
-
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: BWL-Wash-Report-APK
+          name: Ha-Meem-BWL-Re-Wash-Report-APK
           path: android/app/build/outputs/apk/debug/app-debug.apk
